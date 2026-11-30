@@ -99,56 +99,155 @@
     </header>
 
     <main id="main">
-      <section class="waitlist" aria-labelledby="sr-titulo">
-        <div class="container container--form">
-          <header class="section-head">
-            <p class="eyebrow">Beer Mile × Cervecería Aton</p>
-            <h1 id="sr-titulo" class="display display--xxl">
-              Social
-              <span class="text-sky-light">Run</span>
-            </h1>
-            <p class="section-head__lead">
-              5 km con la comunidad de la Beer Mile, una consumición en Aton y
-              regalos al final. Inscribite online y asegurá tu lugar.
+      <!-- ============ HERO ============ -->
+      <section class="sr-hero" aria-labelledby="sr-titulo">
+        <div class="sr-hero__inner container">
+          <div class="sr-hero__copy">
+            <p class="pill sr-pill rise">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Beer Mile × Cervecería Aton
             </p>
-          </header>
+            <h1 id="sr-titulo" class="sr-title">
+              <span class="rise">Social</span>
+              <span class="sr-title__run rise">Run</span>
+            </h1>
+            <p class="sr-lead rise">
+              5 km para correr, charlar y brindar con la comunidad de la Beer
+              Mile. Una consumición y regalos al final.
+            </p>
+            <div class="sr-actions rise">
+              <a
+                class="btn btn--dark btn--xl"
+                href="https://chytapay.com.ar/f/M2phCV8bL8"
+                data-track="inscribirme"
+                >Inscribirme ahora</a
+              >
+            </div>
+          </div>
 
-          <dl class="sr-facts">
-            <div>
-              <dt>Cuándo</dt>
-              <dd>Sábado 19 de diciembre</dd>
+          <div class="hero__art sr-art rise" aria-hidden="true">
+            <svg class="hero__ring" viewBox="0 0 400 400">
+              <circle cx="200" cy="200" r="194" />
+            </svg>
+            <svg class="mascot sr-mascot" viewBox="0 0 200 200">
+              <defs>
+                <clipPath id="mascot-clip">
+                  <polygon points="4,6 72,6 64.5,92 11.5,92" />
+                </clipPath>
+              </defs>
+              <ellipse
+                class="mascot__shadow"
+                cx="104"
+                cy="190"
+                rx="54"
+                ry="6"
+              />
+              <g transform="translate(62 30) rotate(8 37 62)">
+                <g class="mascot__speed">
+                  <path d="M -44 22 H -20" />
+                  <path d="M -56 46 H -24" />
+                  <path d="M -42 70 H -18" />
+                </g>
+                <g class="mascot__limbs">
+                  <path d="M 6 40 L -18 58 L -30 46" />
+                  <path d="M 24 94 L 8 124 L -16 122" />
+                  <path d="M 52 94 L 70 120 L 64 150 L 82 152" />
+                  <path d="M 70 38 L 92 54 L 104 40" />
+                </g>
+                <polygon class="mascot__glass" points="0,0 76,0 68,96 8,96" />
+                <rect
+                  class="glass__liquid"
+                  x="0"
+                  y="14"
+                  width="76"
+                  height="84"
+                  clip-path="url(#mascot-clip)"
+                />
+                <g class="mascot__foam">
+                  <circle cx="12" cy="-2" r="14" />
+                  <circle cx="32" cy="-12" r="17" />
+                  <circle cx="54" cy="-8" r="15" />
+                  <circle cx="70" cy="0" r="11" />
+                </g>
+              </g>
+            </svg>
+            <p class="sr-sticker">
+              <span>Sáb</span>
+              <strong>19</strong>
+              <span>Dic</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MARQUESINA ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Social Run</span>
+          <span class="marquee__dot">·</span>
+          <span>5 km</span>
+          <span class="marquee__dot">·</span>
+          <span class="marquee__accent">Una consumición</span>
+          <span class="marquee__dot">·</span>
+          <span>Regalos</span>
+          <span class="marquee__dot">·</span>
+          <span>Social Run</span>
+          <span class="marquee__dot">·</span>
+          <span>5 km</span>
+          <span class="marquee__dot">·</span>
+          <span class="marquee__accent">Una consumición</span>
+          <span class="marquee__dot">·</span>
+          <span>Regalos</span>
+          <span class="marquee__dot">·</span>
+        </div>
+      </div>
+
+      <!-- ============ DATOS ============ -->
+      <section class="sr-info" aria-label="Datos del Social Run">
+        <div class="container container--narrow">
+          <dl class="sr-big">
+            <div class="reveal">
+              <dt>Sábado</dt>
+              <dd>19 dic</dd>
             </div>
-            <div>
-              <dt>Horario</dt>
-              <dd>Encuentro 18:30 · Largada 19:00</dd>
-            </div>
-            <div>
-              <dt>Dónde</dt>
-              <dd>Cervecería Aton, Pulqui Industria Cultural</dd>
-            </div>
-            <div>
-              <dt>Distancia</dt>
+            <div class="reveal">
+              <dt>Para correr o caminar</dt>
               <dd>5 km</dd>
             </div>
-            <div>
-              <dt>Valor</dt>
-              <dd>$10.000, con una consumición y regalos</dd>
-            </div>
-            <div>
-              <dt>Edad</dt>
-              <dd>Solo mayores de 18 · Cupos limitados</dd>
+            <div class="reveal">
+              <dt>Con consumición y regalos</dt>
+              <dd>$10.000</dd>
             </div>
           </dl>
 
-          <div class="sr-cta">
+          <ul class="sr-details reveal">
+            <li>
+              <span>Dónde</span>
+              Cervecería Aton, Pulqui Industria Cultural
+            </li>
+            <li>
+              <span>Encuentro</span>
+              18:30
+            </li>
+            <li>
+              <span>Largada</span>
+              19:00
+            </li>
+            <li>
+              <span>Edad</span>
+              Mayores de 18
+            </li>
+          </ul>
+
+          <div class="sr-cta reveal">
             <a
-              class="btn btn--sky btn--xl"
+              class="btn btn--dark btn--xl"
               href="https://chytapay.com.ar/f/M2phCV8bL8"
               data-track="inscribirme"
               >Inscribirme ahora</a
             >
             <p class="sr-cta__note">
-              Te lleva a nuestro formulario de inscripción y pago.
+              Te lleva al formulario de inscripción y pago. Cupos limitados.
             </p>
           </div>
         </div>
