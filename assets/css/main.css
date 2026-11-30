@@ -990,8 +990,7 @@ body:has(input[name="modalidad"][value="postas"]:checked) [data-mode="postas"] {
   background: var(--crema);
   color: var(--negro);
 }
-.waitlist-form,
-.sr-form {
+.waitlist-form {
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -1138,6 +1137,11 @@ body:has(input[name="modalidad"][value="postas"]:checked) [data-mode="postas"] {
   gap: 12px;
   margin: 0 0 32px;
 }
+@media (min-width: 720px) {
+  .sr-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 .sr-facts div {
   padding: 16px 18px;
   border: 2px solid var(--celeste-claro);
@@ -1157,93 +1161,18 @@ body:has(input[name="modalidad"][value="postas"]:checked) [data-mode="postas"] {
   line-height: 1.3;
 }
 
-.pago {
+.sr-cta {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  scroll-margin-top: 104px; /* que el header fijo no tape el título */
-  animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-.pago:focus {
-  outline: none;
-}
-.pago__head {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.pago__lead {
-  font-size: 19px;
-}
-.pago__rows {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.pago__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 4px 16px;
-  padding: 14px 16px 14px 20px;
-  border: 2px solid var(--negro);
-  border-radius: var(--radius-md);
-  background: var(--blanco);
+  gap: 14px;
+  text-align: center;
 }
-.pago__label {
-  grid-column: 1;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+.sr-cta .btn {
+  width: min(100%, 440px);
 }
-.pago__value {
-  grid-column: 1;
-  font-weight: 700;
-  font-size: 20px;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.pago__row .btn-copy {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  min-width: 112px;
-}
-.pago__row--monto,
-.pago__row--codigo {
-  background: var(--celeste-suave);
-}
-.pago__row--monto .pago__value {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 36px;
-  letter-spacing: 1px;
-}
-.pago__row--plain {
-  border-style: dashed;
-}
-.btn-copy:hover {
-  transform: none;
-}
-.btn-copy.is-copied,
-.btn-copy.is-copied:hover {
-  background: var(--celeste);
-  color: var(--negro);
-}
-.pago__pasos {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-left: 22px;
-  font-size: 17px;
-  line-height: 1.45;
-  list-style: decimal;
-}
-.pago__note {
+.sr-cta__note {
   font-size: 15px;
-}
-.pago [data-action="reset"] {
-  align-self: center;
 }
 
 /* ==========================================================================
