@@ -1129,6 +1129,216 @@ body:has(input[name="modalidad"][value="postas"]:checked) [data-mode="postas"] {
 }
 
 /* ==========================================================================
+   Social Run
+   ========================================================================== */
+.sr-hero {
+  overflow: hidden;
+  background: var(--celeste-claro);
+  color: var(--negro);
+}
+.sr-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding-block: 56px 72px;
+}
+@media (min-width: 860px) {
+  .sr-hero__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+.sr-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.sr-pill {
+  background: var(--crema);
+}
+.sr-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(104px, 15vw, 210px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.sr-title__run {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 0.02em 0.16em 0;
+  border-radius: 0.12em;
+  background: var(--negro);
+  color: var(--crema);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+.sr-lead {
+  max-width: 480px;
+  font-size: 19px;
+  font-weight: 500;
+}
+.sr-hero .btn--dark:hover {
+  background: var(--crema);
+  color: var(--negro);
+}
+
+.sr-art {
+  background: var(--crema);
+}
+.sr-mascot {
+  position: absolute;
+  inset: 0;
+  width: 72%;
+  margin: auto;
+  height: auto;
+  aspect-ratio: 1;
+}
+.sr-mascot .mascot__speed path {
+  animation: speed-lines 0.55s ease-in-out infinite alternate;
+}
+.sr-mascot .mascot__speed path:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.sr-mascot .mascot__speed path:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.sr-mascot .mascot__shadow {
+  fill: var(--celeste-claro);
+  animation: shadow-hop 0.55s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sr-sticker {
+  position: absolute;
+  top: 2%;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(92px, 20%, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--negro);
+  color: var(--crema);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  transform: rotate(10deg);
+  animation: wobble 3s ease-in-out infinite;
+}
+.sr-sticker strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--celeste-claro);
+}
+
+.sr-info {
+  padding-block: var(--section-y);
+  background: var(--crema);
+  text-align: center;
+}
+.sr-big {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  margin: 0 0 56px;
+}
+@media (min-width: 720px) {
+  .sr-big {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+.sr-big div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.sr-big dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 8vw, 112px);
+  line-height: 1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--celeste-oscuro);
+}
+.sr-big dt {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.sr-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 56px;
+}
+.sr-details li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--celeste-suave);
+  font-weight: 700;
+  font-size: 17px;
+}
+.sr-details span {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--celeste-oscuro);
+}
+.sr-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.sr-cta .btn {
+  width: min(100%, 440px);
+}
+.sr-cta__note {
+  font-size: 15px;
+}
+
+@keyframes speed-lines {
+  from {
+    opacity: 0.2;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 0.7;
+    transform: translateX(-8px);
+  }
+}
+@keyframes shadow-hop {
+  to {
+    transform: scale(0.82);
+    opacity: 0.6;
+  }
+}
+@keyframes wobble {
+  50% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .site-footer {
