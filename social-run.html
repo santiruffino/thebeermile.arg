@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-71ZKDXPK2P"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-71ZKDXPK2P");
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Social Run · Beer Mile × Aton · Inscripción</title>
+    <meta
+      name="description"
+      content="Social Run de la Beer Mile en Cervecería Aton: 5 km, una consumición y regalos al final. Sábado 19 de diciembre. Inscribite acá."
+    />
+    <meta name="theme-color" content="#16130F" />
+    <link rel="canonical" href="__SITE_URL__/social-run" />
+
+    <!-- Open Graph (WhatsApp, Instagram DM) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Beer Mile Córdoba" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content="__SITE_URL__/social-run" />
+    <meta property="og:title" content="Social Run · Beer Mile × Aton" />
+    <meta
+      property="og:description"
+      content="5 km, una consumición y regalos al final. Sábado 19 de diciembre en Cervecería Aton. Inscribite acá."
+    />
+    <meta property="og:image" content="__SITE_URL__/assets/img/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mascota de la Beer Mile, un vaso de cerveza corriendo, junto al logo BEER MILE"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Íconos -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fuentes y estilos -->
+    <link
+      rel="preload"
+      href="/assets/fonts/anton-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/archivo-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <script src="/assets/js/social-run.js" defer></script>
+
+    <!-- Metricool -->
+    <script>
+      function loadScript(a) {
+        var b = document.getElementsByTagName("head")[0],
+          c = document.createElement("script");
+        (c.type = "text/javascript"),
+          (c.src = "https://tracker.metricool.com/resources/be.js"),
+          (c.onreadystatechange = a),
+          (c.onload = a),
+          b.appendChild(c);
+      }
+      loadScript(function () {
+        beTracker.t({ hash: "1edc188511f6b8a61cc5d8ea1367e9d9" });
+      });
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="nav container" aria-label="Principal">
+        <a class="nav__logo wordmark" href="/">
+          Beer
+          <span class="wordmark__mile">Mile</span>
+        </a>
+        <a class="btn btn--sky btn--sm" href="/">Inicio</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="waitlist" aria-labelledby="sr-titulo">
+        <div class="container container--form">
+          <header class="section-head">
+            <p class="eyebrow">Beer Mile × Cervecería Aton</p>
+            <h1 id="sr-titulo" class="display display--xxl">
+              Social
+              <span class="text-sky-light">Run</span>
+            </h1>
+            <p class="section-head__lead">
+              5 km con la comunidad de la Beer Mile, una consumición en Aton y
+              regalos al final. Completá tus datos, transferí y listo: tu lugar
+              queda confirmado cuando nos llega el pago.
+            </p>
+          </header>
+
+          <dl class="sr-facts">
+            <div>
+              <dt>Cuándo</dt>
+              <dd>Sábado 19 de diciembre</dd>
+            </div>
+            <div>
+              <dt>Horario</dt>
+              <dd>Encuentro 18:30 · Largada 19:00</dd>
+            </div>
+            <div>
+              <dt>Dónde</dt>
+              <dd>Cervecería Aton, Pulqui Industria Cultural</dd>
+            </div>
+            <div>
+              <dt>Distancia</dt>
+              <dd>5 km</dd>
+            </div>
+            <div>
+              <dt>Valor</dt>
+              <dd>$10.000, con una consumición y regalos</dd>
+            </div>
+            <div>
+              <dt>Edad</dt>
+              <dd>Solo mayores de 18 · Cupos limitados</dd>
+            </div>
+          </dl>
+
+          <div class="form-card">
+            <!-- Netlify Forms detecta este formulario en el deploy (data-netlify).
+                 Los envíos quedan en Forms → social-run. -->
+            <form
+              class="sr-form"
+              name="social-run"
+              method="POST"
+              action="/social-run"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+            >
+              <input type="hidden" name="form-name" value="social-run" />
+              <input type="hidden" name="codigo" value="" />
+              <input type="hidden" name="monto" value="10000" />
+              <p class="sr-only">
+                <label>
+                  No completar este campo:
+                  <input
+                    type="text"
+                    name="bot-field"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </label>
+              </p>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="nombre">Nombre</label>
+                  <input
+                    id="nombre"
+                    name="nombre"
+                    type="text"
+                    autocomplete="given-name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="apellido">Apellido</label>
+                  <input
+                    id="apellido"
+                    name="apellido"
+                    type="text"
+                    autocomplete="family-name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="dni">DNI</label>
+                  <input
+                    id="dni"
+                    name="dni"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    pattern="[0-9]{7,8}"
+                    title="Solo números, sin puntos"
+                    placeholder="Sin puntos"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    placeholder="vos@mail.com"
+                  />
+                </div>
+                <div class="field">
+                  <label for="celular">Celular (WhatsApp)</label>
+                  <input
+                    id="celular"
+                    name="celular"
+                    type="tel"
+                    autocomplete="tel"
+                    minlength="8"
+                    required
+                    placeholder="351 555 1234"
+                  />
+                </div>
+                <div class="field">
+                  <label for="instagram">
+                    Instagram
+                    <span class="field__optional">(opcional)</span>
+                  </label>
+                  <input
+                    id="instagram"
+                    name="instagram"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="@tuusuario"
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ritmo">¿En cuánto corrés 5 km?</label>
+                  <select id="ritmo" name="ritmo">
+                    <option value="nose">Ni idea</option>
+                    <option value="-25">Menos de 25 min</option>
+                    <option value="25-30">Entre 25 y 30 min</option>
+                    <option value="30-35">Entre 30 y 35 min</option>
+                    <option value="+35">Más de 35 min</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="emergencia">Contacto de emergencia</label>
+                  <input
+                    id="emergencia"
+                    name="emergencia"
+                    type="text"
+                    autocomplete="off"
+                    required
+                    placeholder="Nombre y teléfono"
+                  />
+                </div>
+              </div>
+
+              <label class="check">
+                <input type="checkbox" name="mayor" value="si" required />
+                <span>Tengo 18 años o más.</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="acepta_pago" value="si" required />
+                <span
+                  >Entiendo que mi lugar se confirma cuando llega la
+                  transferencia de $10.000.</span
+                >
+              </label>
+
+              <button class="btn btn--dark btn--xl btn--block" type="submit">
+                Inscribirme
+              </button>
+              <p class="form-error" role="alert" hidden>
+                No pudimos guardar tu inscripción. Probá de nuevo en un rato o
+                escribinos por Instagram.
+              </p>
+            </form>
+
+            <!-- ============ Pago ============
+                 COMPLETAR los datos de la cuenta: el texto visible y data-copy (lo que se copia).
+                 El CVU va sin espacios en data-copy; en pantalla se muestra agrupado. -->
+            <div id="pago" class="pago" role="status" tabindex="-1" hidden>
+              <header class="pago__head">
+                <p class="eyebrow">Inscripción guardada</p>
+                <h2 class="display display--lg">
+                  Ya casi,
+                  <span data-pago="nombre">crack</span>.
+                </h2>
+                <p class="pago__lead">
+                  Transferí el monto a esta cuenta para confirmar tu lugar.
+                </p>
+              </header>
+
+              <ul class="pago__rows">
+                <li class="pago__row pago__row--monto">
+                  <span class="pago__label">Monto</span>
+                  <span class="pago__value">$10.000</span>
+                  <button
+                    class="btn btn--dark btn--sm btn-copy"
+                    type="button"
+                    data-copy="10000"
+                    data-copy-name="monto"
+                  >
+                    Copiar
+                  </button>
+                </li>
+                <li class="pago__row">
+                  <span class="pago__label">Alias</span>
+                  <span class="pago__value">A confirmar</span>
+                  <button
+                    class="btn btn--dark btn--sm btn-copy"
+                    type="button"
+                    data-copy=""
+                    data-copy-name="alias"
+                  >
+                    Copiar
+                  </button>
+                </li>
+                <li class="pago__row">
+                  <span class="pago__label">CVU</span>
+                  <span class="pago__value">A confirmar</span>
+                  <button
+                    class="btn btn--dark btn--sm btn-copy"
+                    type="button"
+                    data-copy=""
+                    data-copy-name="cvu"
+                  >
+                    Copiar
+                  </button>
+                </li>
+                <li class="pago__row pago__row--plain">
+                  <span class="pago__label">Titular</span>
+                  <span class="pago__value">Santiago Ruffino</span>
+                </li>
+                <li class="pago__row pago__row--plain">
+                  <span class="pago__label">Banco o billetera</span>
+                  <span class="pago__value">A confirmar</span>
+                </li>
+                <li class="pago__row pago__row--codigo">
+                  <span class="pago__label">Tu código</span>
+                  <span class="pago__value" data-pago="codigo">SR-0000</span>
+                  <button
+                    class="btn btn--dark btn--sm btn-copy"
+                    type="button"
+                    data-copy=""
+                    data-copy-name="codigo"
+                  >
+                    Copiar
+                  </button>
+                </li>
+              </ul>
+
+              <ol class="pago__pasos">
+                <li>
+                  Copiá el alias o el CVU y pegalo en tu banco o billetera.
+                </li>
+                <li>
+                  Transferí <strong>$10.000</strong>. Si tu app te deja poner un
+                  motivo, poné tu código.
+                </li>
+                <li>
+                  Mandanos el comprobante por Instagram, con tu nombre y tu
+                  código.
+                </li>
+              </ol>
+
+              <a
+                class="btn btn--dark btn--lg btn--block"
+                href="https://ig.me/m/thebeermile.arg"
+                target="_blank"
+                rel="noopener"
+                data-track="comprobante"
+              >
+                Mandar comprobante
+              </a>
+
+              <p class="pago__note">
+                Te guardamos estos datos en este celular: si cerrás la página,
+                volvé a
+                <strong>thebeermile.ar/social-run</strong> y los vas a ver de
+                nuevo.
+              </p>
+              <button
+                class="btn btn--outline btn--sm"
+                type="button"
+                data-action="reset"
+              >
+                Inscribir a otra persona
+              </button>
+              <p class="sr-only" aria-live="polite" data-copy-status></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p class="wordmark wordmark--footer">
+          Beer
+          <span class="wordmark__mile">Mile</span>
+        </p>
+        <p class="eyebrow">Córdoba · Argentina</p>
+        <a
+          class="instagram-link"
+          href="https://www.instagram.com/thebeermile.arg/"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle class="instagram-link__dot" cx="17.5" cy="6.5" r="1" />
+          </svg>
+          @thebeermile.arg
+        </a>
+        <p class="site-footer__legal">Evento para mayores de 18 años.</p>
+      </div>
+    </footer>
+  </body>
+</html>

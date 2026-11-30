@@ -836,7 +836,8 @@ beer-glass[level="25"] .glass__fill {
   transform: translateY(-10px) rotate(-1deg);
 }
 /* La tarjeta de la modalidad elegida en el formulario queda resaltada */
-body:has(input[name="modalidad"][value="individual"]:checked) [data-mode="individual"],
+body:has(input[name="modalidad"][value="individual"]:checked)
+  [data-mode="individual"],
 body:has(input[name="modalidad"][value="postas"]:checked) [data-mode="postas"] {
   outline: 4px solid var(--negro);
 }
@@ -989,7 +990,8 @@ body:has(input[name="modalidad"][value="postas"]:checked) [data-mode="postas"] {
   background: var(--crema);
   color: var(--negro);
 }
-.waitlist-form {
+.waitlist-form,
+.sr-form {
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -1125,6 +1127,123 @@ body:has(input[name="modalidad"][value="postas"]:checked) [data-mode="postas"] {
 .success__lead {
   max-width: 520px;
   font-size: 19px;
+}
+
+/* ==========================================================================
+   Social Run: datos del evento y tarjeta de pago
+   ========================================================================== */
+.sr-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  margin: 0 0 32px;
+}
+.sr-facts div {
+  padding: 16px 18px;
+  border: 2px solid var(--celeste-claro);
+  border-radius: var(--radius-md);
+}
+.sr-facts dt {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--celeste-claro);
+}
+.sr-facts dd {
+  margin: 6px 0 0;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.pago {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  scroll-margin-top: 104px; /* que el header fijo no tape el título */
+  animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.pago:focus {
+  outline: none;
+}
+.pago__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pago__lead {
+  font-size: 19px;
+}
+.pago__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pago__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 14px 16px 14px 20px;
+  border: 2px solid var(--negro);
+  border-radius: var(--radius-md);
+  background: var(--blanco);
+}
+.pago__label {
+  grid-column: 1;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.pago__value {
+  grid-column: 1;
+  font-weight: 700;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pago__row .btn-copy {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 112px;
+}
+.pago__row--monto,
+.pago__row--codigo {
+  background: var(--celeste-suave);
+}
+.pago__row--monto .pago__value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  letter-spacing: 1px;
+}
+.pago__row--plain {
+  border-style: dashed;
+}
+.btn-copy:hover {
+  transform: none;
+}
+.btn-copy.is-copied,
+.btn-copy.is-copied:hover {
+  background: var(--celeste);
+  color: var(--negro);
+}
+.pago__pasos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 22px;
+  font-size: 17px;
+  line-height: 1.45;
+  list-style: decimal;
+}
+.pago__note {
+  font-size: 15px;
+}
+.pago [data-action="reset"] {
+  align-self: center;
 }
 
 /* ==========================================================================
