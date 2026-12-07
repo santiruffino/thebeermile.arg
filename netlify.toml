@@ -27,6 +27,15 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+# Juego Cazavasos (/juego): funciones del ranking en netlify/functions.
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/juego/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
 # ---------------------------------------------------------------------------
 # Escaneos de bots
 # Bots automáticos prueban rutas de WordPress, PHP y archivos de configuración
@@ -34,6 +43,13 @@
 # devolvemos un 404 de una línea (blocked.txt): menos ancho de banda y nada de
 # HTML ni scripts de analytics. Para sumar rutas, copiá un bloque.
 # ---------------------------------------------------------------------------
+# El código de las funciones del juego no se sirve como archivo estático.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/blocked.txt"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/wp-admin/*"
   to = "/blocked.txt"
