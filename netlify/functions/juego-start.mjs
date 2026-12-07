@@ -6,7 +6,12 @@ export default async (req) => {
   const gameId = randomUUID();
   const seed = randomInt(1, 2 ** 31 - 1);
   const issuedAt = Date.now();
-  return json({ gameId, seed, issuedAt, sig: sign(gameId, seed, issuedAt) });
+  return json({
+    gameId,
+    seed,
+    issuedAt,
+    sig: await sign(gameId, seed, issuedAt),
+  });
 };
 
 export const config = { path: "/api/juego/start" };

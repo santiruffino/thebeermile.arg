@@ -39,7 +39,7 @@ export default async (req, context) => {
     !Number.isInteger(issuedAt)
   )
     return json({ error: "Partida inválida." }, 400);
-  if (!verify(gameId, seed, issuedAt, sig))
+  if (!(await verify(gameId, seed, issuedAt, sig))
     return json({ error: "Partida inválida." }, 400);
 
   const elapsed = Date.now() - issuedAt;
