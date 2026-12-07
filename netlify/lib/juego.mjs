@@ -1,20 +1,34 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { getStore } from "@netlify/blobs";
 
-const secret = () => {
-  const s = process.env.GAME_SECRET;
-  if (!s || s.length < 32) throw new Error("GAME_SECRET no configurado");
-  return s;
-};
+// Clave para firmar las partidas. Si no hay GAME_SECRET en Netlify, se genera
+// una sola vez y se guarda en Blobs (store privado, no se sirve al público).
+let cached = null;
+async function secret() {
+  if (cached) return cached;
+  const env = process.env.GAME_SECRET;
+  if (env && env.length >= 32) return (cached = env);
+  const store = getStore({ name: "juego-config", consistency: "strong" });
+  let s = await store.get("secret");
+  if (!s) {
+    await store.set("secret", randomBytes(32).toString("hex"), {
+      onlyIfNew: true,
+    });
+    s = await store.get("secret");
+  }
+  if (!s) throw new Error("No se pudo obtener la clave del juego");
+  return (cached = s);
+}
 
-export function sign(gameId, seed, issuedAt) {
-  return createHmac("sha256", secret())
+export async function sign(gameId, seed, issuedAt) {
+  return createHmac("sha256", await secret())
     .update(`${gameId}.${seed}.${issuedAt}`)
     .digest("hex");
 }
 
-export function verify(gameId, seed, issuedAt, sig) {
+export async function verify(gameId, seed, issuedAt, sig) {
   if (typeof sig !== "string" || sig.length !== 64) return false;
-  const good = Buffer.from(sign(gameId, seed, issuedAt), "hex");
+  const good = Buffer.from(await sign(gameId, seed, issuedAt), "hex");
   const got = Buffer.from(sig, "hex");
   return got.length === good.length && timingSafeEqual(good, got);
 }
