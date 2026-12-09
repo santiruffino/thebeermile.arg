@@ -16,7 +16,7 @@ export const GAME = {
   MAX_X: 330,
 };
 
-export const POINTS = { vaso: 10, sticker: 30, excusa: -20 };
+export const POINTS = { vaso: 10, sticker: 30, aton: 50, excusa: -20 };
 
 export const EXCUSAS = [
   "MAÑANA\nEMPIEZO",
@@ -49,10 +49,18 @@ export function buildSchedule(seed) {
     const roll = r();
     const pExcusa = 0.12 + 0.2 * p;
     const type =
-      roll < pExcusa ? "excusa" : roll < pExcusa + 0.09 ? "sticker" : "vaso";
+      roll < pExcusa
+        ? "excusa"
+        : roll < pExcusa + 0.08
+          ? "sticker"
+          : roll < pExcusa + 0.13
+            ? "aton"
+            : "vaso";
     const x = GAME.MIN_X + r() * (GAME.MAX_X - GAME.MIN_X);
     const speed =
-      (190 + 250 * p) * (0.85 + r() * 0.3) * (type === "sticker" ? 1.3 : 1);
+      (190 + 250 * p) *
+      (0.85 + r() * 0.3) *
+      (type === "sticker" ? 1.3 : type === "aton" ? 1.2 : 1);
     const label = Math.floor(r() * EXCUSAS.length);
     items.push({ id: id++, t, x, speed, type, label });
     t += (0.8 - 0.45 * p) * (0.7 + r() * 0.6);

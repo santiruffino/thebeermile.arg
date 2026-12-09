@@ -154,6 +154,13 @@ h2 {
   outline: 3px solid var(--negro);
   outline-offset: -3px;
 }
+.ico-aton {
+  object-fit: contain;
+  background: #fff;
+  border: 3px solid var(--negro);
+  border-radius: 8px;
+  padding: 2px;
+}
 .ico-sticker {
   background: var(--celeste);
   border: 3px solid var(--negro);
@@ -382,4 +389,18 @@ label {
   font-size: 140px;
   color: var(--negro);
   pointer-events: none;
+}
+
+.link {
+  background: none;
+  border: 0;
+  font:
+    400 13px "Archivo",
+    sans-serif;
+  color: var(--negro);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link:disabled {
+  text-decoration: none;
 }

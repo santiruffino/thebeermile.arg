@@ -27,6 +27,8 @@ const cv = $("cv");
 const ctx = cv.getContext("2d");
 const mascot = new Image();
 mascot.src = "/juego/assets/mascota.svg";
+const atonLogo = new Image();
+atonLogo.src = "/juego/assets/aton.png";
 
 let dpr = 1;
 function resize() {
@@ -113,7 +115,7 @@ async function startGame() {
     catches: [],
     fx: [],
     state: { score: 0, streak: 0, mult: 1 },
-    counts: { vaso: 0, sticker: 0, excusa: 0 },
+    counts: { vaso: 0, sticker: 0, aton: 0, excusa: 0 },
     lane: 0,
     running: false,
     shake: 0,
@@ -226,7 +228,7 @@ function endGame() {
   localStorage.setItem("cv_best", best);
   $("o-score").textContent = score;
   $("o-detail").textContent =
-    `${g.counts.vaso} birras · ${g.counts.sticker} stickers · ${g.counts.excusa} excusas · récord ${best}`;
+    `${g.counts.vaso} birras · ${g.counts.sticker} stickers · ${g.counts.aton} Aton · ${g.counts.excusa} excusas · récord ${best}`;
   $("o-rank").hidden = true;
   $("f-save").hidden = false;
   $("b-save").disabled = false;
@@ -238,6 +240,9 @@ function endGame() {
   $("b-save").disabled = !token;
   game = null;
   show("s-over");
+  // Si ya guardó antes con su @, se guarda sola.
+  const known = localStorage.getItem("cv_handle");
+  if (token && known) saveScore(known);
 }
 
 function setMsg(text, err = false) {
@@ -273,15 +278,21 @@ function renderList(el, top, me) {
   }
 }
 
-$("f-save").addEventListener("submit", async (e) => {
+$("f-save").addEventListener("submit", (e) => {
   e.preventDefault();
-  if (!lastResult?.token) return;
   const handle = $("i-handle").value.trim().replace(/^@+/, "").toLowerCase();
   if (!/^[a-z0-9._]{2,30}$/.test(handle))
     return setMsg(
       "Usá tu usuario de Instagram: letras, números, punto o guion bajo.",
       true,
     );
+  saveScore(handle);
+});
+
+// Guarda la partida. Cada partida se guarda una vez; el ranking toma el mejor
+// puntaje de cada @, así que se puede jugar todas las veces que quieran.
+async function saveScore(handle) {
+  if (!lastResult?.token) return;
   $("b-save").disabled = true;
   setMsg("Guardando…");
   try {
@@ -303,25 +314,44 @@ $("f-save").addEventListener("submit", async (e) => {
     localStorage.setItem("cv_handle", handle);
     lastResult.token = null;
     $("f-save").hidden = true;
+    setMsg("");
     const box = $("o-rank");
     box.innerHTML = "";
     const p = document.createElement("p");
     p.className = "sub";
-    if (data.rank > 0 && data.rank <= 10)
-      p.innerHTML = `¡Estás <b>${data.rank}°</b> en el ranking!`;
-    else if (data.rank > 0)
-      p.innerHTML = `Vas <b>${data.rank}°</b> de ${data.players}. El top 10 está acá:`;
-    else p.textContent = "¡Guardado!";
+    const pos =
+      data.rank > 0 && data.rank <= 10
+        ? `estás <b>${data.rank}°</b> en el ranking`
+        : data.rank > 0
+          ? `vas <b>${data.rank}°</b> de ${data.players}`
+          : "";
+    if (data.score >= data.best)
+      p.innerHTML =
+        `¡Nuevo récord para @${handle}!` + (pos ? ` Ahora ${pos}.` : "");
+    else
+      p.innerHTML =
+        `Guardado. Tu mejor sigue siendo <b>${data.best}</b>` +
+        (pos ? ` y ${pos}.` : ".") +
+        " ¡Dale que podés mejorarlo!";
     const ol = document.createElement("ol");
     ol.className = "list";
     renderList(ol, data.top, handle);
-    box.append(p, ol);
+    const change = document.createElement("button");
+    change.type = "button";
+    change.className = "link";
+    change.textContent = `¿No sos @${handle}? Cambiar usuario`;
+    change.onclick = () => {
+      localStorage.removeItem("cv_handle");
+      change.textContent = "Listo: en la próxima partida te pedimos tu @.";
+      change.disabled = true;
+    };
+    box.append(p, ol, change);
     box.hidden = false;
   } catch {
     setMsg("Se cortó la conexión. Probá de nuevo.", true);
     $("b-save").disabled = false;
   }
-});
+}
 
 async function openRanking() {
   show("s-rank");
@@ -375,6 +405,7 @@ function draw() {
     const y = itemY(it, g.now);
     if (it.type === "vaso") drawVaso(it.x, y);
     else if (it.type === "sticker") drawSticker(it.x, y, g.now);
+    else if (it.type === "aton") drawAton(it.x, y, g.now);
     else drawExcusa(it.x, y, EXCUSAS[it.label]);
   }
   drawMascot(g.x);
@@ -445,6 +476,24 @@ function drawVaso(x, y) {
   ctx.beginPath();
   ctx.arc(x - 1, top + 1, 6.5, 0, Math.PI * 2);
   ctx.fill();
+  ctx.restore();
+}
+
+function drawAton(x, y, t) {
+  const w = 48,
+    h = 58;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Math.sin(t * 4 + x) * 0.15);
+  ctx.fillStyle = C.blanco;
+  ctx.strokeStyle = C.negro;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(-w / 2, -h / 2, w, h, 9);
+  ctx.fill();
+  ctx.stroke();
+  if (atonLogo.complete && atonLogo.naturalWidth)
+    ctx.drawImage(atonLogo, -20, -25, 40, 50);
   ctx.restore();
 }
 

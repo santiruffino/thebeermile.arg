@@ -65,14 +65,16 @@ export async function topPlayers(store, limit = 10) {
   const { blobs } = await store.list({ prefix: "r/" });
   const keys = blobs.map((b) => b.key).sort();
   const seen = new Set();
+  const bests = {};
   const top = [];
   let players = 0;
   for (const k of keys) {
     const { score, handle } = parseKey(k);
     if (seen.has(handle)) continue;
     seen.add(handle);
+    bests[handle] = score;
     players++;
     if (top.length < limit) top.push({ pos: top.length + 1, handle, score });
   }
-  return { top, players, seen: [...seen] };
+  return { top, players, seen: [...seen], bests };
 }

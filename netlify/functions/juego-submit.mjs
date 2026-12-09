@@ -64,9 +64,15 @@ export default async (req, context) => {
     at: Date.now(),
   });
 
-  const { top, players, seen } = await topPlayers(store, 10);
+  const { top, players, seen, bests } = await topPlayers(store, 10);
   const rank = seen.indexOf(handle) + 1;
-  return json({ score: run.score, rank, players, top });
+  return json({
+    score: run.score,
+    best: bests[handle] ?? run.score,
+    rank,
+    players,
+    top,
+  });
 };
 
 export const config = { path: "/api/juego/submit" };
