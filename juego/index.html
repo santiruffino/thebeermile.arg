@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-71ZKDXPK2P"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-71ZKDXPK2P");
+    </script>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <title>Cazavasos · The Beer Mile ARG</title>
+    <meta
+      name="description"
+      content="Atrapá las birras 0,0, esquivá las excusas y subí al ranking de The Beer Mile ARG."
+    />
+    <meta name="theme-color" content="#2B9BCB" />
+    <meta property="og:title" content="Cazavasos · The Beer Mile ARG" />
+    <meta
+      property="og:description"
+      content="45 segundos. Atrapá las birras, esquivá las excusas. ¿Llegás al top 10?"
+    />
+    <meta
+      property="og:image"
+      content="https://thebeermile.ar/juego/assets/og.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thebeermile.ar/juego/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/assets/fonts/anton-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/juego/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas
+        id="cv"
+        width="360"
+        height="640"
+        role="img"
+        aria-label="Juego Cazavasos"
+      ></canvas>
+
+      <div id="hud" hidden>
+        <div class="hud-box">
+          <span class="hud-lbl">PUNTOS</span><span id="hud-score">0</span>
+        </div>
+        <div class="hud-box hud-mid"><span id="hud-mult">x1</span></div>
+        <div class="hud-box">
+          <span class="hud-lbl">TIEMPO</span><span id="hud-time">45</span>
+        </div>
+      </div>
+
+      <div id="count" hidden></div>
+
+      <section id="s-home" class="screen">
+        <img
+          class="logo"
+          src="/juego/assets/logo-horizontal.svg"
+          alt="The Beer Mile ARG"
+        />
+        <h1>CAZA<span>VASOS</span></h1>
+        <img class="hero" src="/juego/assets/mascota.svg" alt="" />
+        <ul class="how">
+          <li><span class="ico ico-vaso"></span><b>Birra 0,0</b> +10</li>
+          <li><span class="ico ico-sticker">0,0</span><b>Sticker</b> +30</li>
+          <li>
+            <img class="ico ico-aton" src="/juego/assets/aton.png" alt="" /><b
+              >Aton</b
+            >
+            +50
+          </li>
+          <li><span class="ico ico-excusa">!</span><b>Excusa</b> −20</li>
+        </ul>
+        <p class="tip">
+          Deslizá el dedo para mover al corredor. Cada 5 seguidas sube el
+          multiplicador. Tenés 45 segundos y podés jugar todas las veces que
+          quieras: cuenta tu mejor puntaje.
+        </p>
+        <p class="prize" id="prize"></p>
+        <button type="button" class="btn" id="b-play">JUGAR</button>
+        <button type="button" class="btn btn-ghost" id="b-rank">
+          VER RANKING
+        </button>
+      </section>
+
+      <section id="s-over" class="screen" hidden>
+        <p class="kicker">TERMINASTE</p>
+        <p class="big" id="o-score">0</p>
+        <p class="sub" id="o-detail"></p>
+        <form id="f-save" autocomplete="on">
+          <label for="i-handle">Guardá tu puntaje con tu Instagram</label>
+          <div class="handle">
+            <span>@</span
+            ><input
+              type="text"
+              id="i-handle"
+              name="instagram"
+              inputmode="text"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              maxlength="31"
+              placeholder="tuusuario"
+              required
+            />
+          </div>
+          <button class="btn" id="b-save" type="submit">
+            GUARDAR EN EL RANKING
+          </button>
+          <p class="msg" id="o-msg" role="status"></p>
+        </form>
+        <div id="o-rank" hidden></div>
+        <button type="button" class="btn" id="b-again">JUGAR DE NUEVO</button>
+        <button type="button" class="btn btn-ghost" id="b-share">
+          DESAFIAR A ALGUIEN
+        </button>
+      </section>
+
+      <section id="s-rank" class="screen" hidden>
+        <p class="kicker">RANKING</p>
+        <h2>TOP 10</h2>
+        <ol id="r-list" class="list"></ol>
+        <p class="sub" id="r-meta"></p>
+        <button type="button" class="btn" id="b-rank-play">JUGAR</button>
+        <button type="button" class="btn btn-ghost" id="b-rank-back">
+          VOLVER
+        </button>
+      </section>
+    </div>
+    <script type="module" src="/juego/game.js"></script>
+  </body>
+</html>

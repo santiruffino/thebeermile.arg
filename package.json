@@ -10,5 +10,8 @@
   "devDependencies": {
     "html-validate": "9.4.1",
     "prettier": "3.5.3"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
   }
 }
