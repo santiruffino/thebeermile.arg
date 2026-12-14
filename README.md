@@ -1,6 +1,6 @@
 # Beer Mile Córdoba · Landing
 
-Landing de la Beer Mile Córdoba ([@thebeermile.arg](https://www.instagram.com/thebeermile.arg/)): qué es la
+Landing de la Beer Mile Córdoba ([@beermile.arg](https://www.instagram.com/beermile.arg/)): qué es la
 carrera, las dos modalidades (Individual y Postas), las reglas y el formulario de lista de espera.
 
 Sitio estático en HTML, CSS y JavaScript, sin frameworks ni paso de build.
