@@ -1,7 +1,7 @@
 {
   "name": "thebeermile-arg",
   "private": true,
-  "description": "Landing de la Beer Mile Córdoba (@thebeermile.arg)",
+  "description": "Landing de la Beer Mile Córdoba (@beermile.arg)",
   "scripts": {
     "dev": "npx --yes serve -l 8080 .",
     "format": "prettier --write .",
